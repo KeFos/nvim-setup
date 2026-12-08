@@ -1,9 +1,18 @@
 return {
   {
-    "mason-org/mason.nvim",
+    "williamboman/mason.nvim",
+    lazy = false,
     dependencies = { "nvim-mini/mini.nvim" },
     config = function ()
       require("mason").setup({
+        ensure_installed = {
+          "lua_ls",
+          "gopls",
+          "typescript-language-server",
+          "tailwindcss-language-server",
+          "clangd",
+          "html-lsp",
+        },
         firewall = {
           enabled = true,
           auto_managed = true,
@@ -39,4 +48,11 @@ return {
       vim.lsp.config("*", { capabilities = capabilities })
     end,
   },
+  {
+    "williamboman/mason-lspconfig.nvim",
+    lazy = false,
+    opts = {
+      auto_install = true
+    }
+  }
 }
